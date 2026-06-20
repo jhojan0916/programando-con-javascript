@@ -1,0 +1,119 @@
+<!-- <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reloj Digital</title>
+
+</head>
+<body>
+  <div id="reloj"></div>
+
+  <script src="relo_digital.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Adivina el número</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+    }
+
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+
+    #mensaje {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #puntaje {
+      margin-top: 10px;
+      font-size: 16px;
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Juego: Adivina el número</h1>
+  <p id="nivel">Nivel: 1</p>
+  <p>Estoy pensando en un número entre 1 y <span id="max">10</span>.</p>
+  
+  <input type="number" id="entrada" placeholder="Tu número">
+  <button id="boton">Probar</button>
+  
+  <p id="mensaje"></p>
+  <p id="puntaje">Puntaje: 0</p>
+  
+  <script>
+    let nivel = 1;
+    let maxNumero = 10;
+    let numeroSecreto = Math.floor(Math.random() * maxNumero) + 1;
+    let intentos = 3;
+    let puntaje = 0;
+
+    function reiniciarNivel() {
+      numeroSecreto = Math.floor(Math.random() * maxNumero) + 1;
+      intentos = 3;
+      document.getElementById("mensaje").textContent = "";
+      document.getElementById("entrada").value = "";
+    }
+
+    document.getElementById("boton").addEventListener("click", function() {
+      let intento = parseInt(document.getElementById("entrada").value);
+      let mensaje = document.getElementById("mensaje");
+
+      if (intento === numeroSecreto) {
+        puntaje += 10;
+        mensaje.textContent = "🎉 ¡Correcto! El número era " + numeroSecreto;
+        mensaje.style.color = "green";
+
+        // Subir de nivel
+        nivel++;
+        maxNumero += 5; // cada nivel aumenta el rango
+        document.getElementById("nivel").textContent = "Nivel: " + nivel;
+        document.getElementById("max").textContent = maxNumero;
+        document.getElementById("puntaje").textContent = "Puntaje: " + puntaje;
+
+        reiniciarNivel();
+      } else {
+        intentos--;
+        if (intentos > 0) {
+          if (intento < numeroSecreto) {
+            mensaje.textContent = "❌ Fallaste. El número secreto es MÁS GRANDE. Te quedan " + intentos + " intentos.";
+          } else {
+            mensaje.textContent = "❌ Fallaste. El número secreto es MÁS PEQUEÑO. Te quedan " + intentos + " intentos.";
+          }
+          mensaje.style.color = "red";
+        } else {
+          mensaje.textContent = "😢 Se acabaron los intentos. El número era " + numeroSecreto + ". Reiniciando nivel...";
+          mensaje.style.color = "red";
+          reiniciarNivel();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
